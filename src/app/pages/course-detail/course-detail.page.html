@@ -1,0 +1,53 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/courses-list"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Détails du Cours</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="editCourse()">
+        <ion-icon name="create" slot="icon-only"></ion-icon>
+      </ion-button>
+      <ion-button (click)="deleteCourse()">
+        <ion-icon name="trash" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-card *ngIf="course">
+    <img [src]="course.icon" [alt]="course.title" class="course-icon">
+    
+    <ion-card-header>
+      <ion-card-title>{{ course.title }}</ion-card-title>
+      <ion-card-subtitle>Par {{ course.author }}</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <div class="keywords-section">
+        <h3>Mots-clés</h3>
+        <div class="keywords">
+          <ion-chip *ngFor="let keyword of course.keywords" color="primary">
+            {{ keyword }}
+          </ion-chip>
+        </div>
+      </div>
+
+      <div class="images-section" *ngIf="course.images && course.images.length > 0">
+        <h3>Images</h3>
+        <ion-grid>
+          <ion-row>
+            <ion-col size="6" *ngFor="let image of course.images">
+              <img [src]="image" class="course-image">
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <div *ngIf="!course" class="error-message">
+    <p>Cours non trouvé</p>
+  </div>
+</ion-content>

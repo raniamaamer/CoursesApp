@@ -1,0 +1,29 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Liste des Cours</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goToAddCourse()">
+        <ion-icon name="add" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-list>
+    <ion-item *ngFor="let course of courses" (click)="goToCourseDetail(course.id)" button>
+      <ion-avatar slot="start">
+        <img [src]="course.icon" [alt]="course.title">
+      </ion-avatar>
+      <ion-label>
+        <h2>{{ course.title }}</h2>
+        <p>{{ course.author }}</p>
+        <div class="keywords">
+          <ion-chip *ngFor="let keyword of course.keywords" color="primary">
+            {{ keyword }}
+          </ion-chip>
+        </div>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>
